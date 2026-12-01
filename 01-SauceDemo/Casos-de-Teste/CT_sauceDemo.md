@@ -8,7 +8,7 @@
 
 **Autor:** Cristiano Junior
 
-**Última atualização:** 01/12/2026
+**Última atualização:** 27/11/2026
 
 ---
 
