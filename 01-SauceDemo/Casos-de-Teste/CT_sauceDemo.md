@@ -8,7 +8,7 @@
 
 **Autor:** Cristiano Junior
 
-**Última atualização:** 27/11/2026
+**Última atualização:** 02/12/2026
 
 ---
 
@@ -132,3 +132,18 @@
 ### Resultado esperado:
 - Todos os produtos devem ser exibidos em ordem crescente de preço (Low to High);  
 - Todos os produtos devem ser exibidos em ordem decrescente de preço (High to Low).
+
+## **CT-010** - Cenário: Acessar página de detalhes do produto.
+
+### Pré-Requisito:
+- O usuário deve estar autenticado no sistema.
+- Os seis produtos devem estar disponíveis na página de produtos.
+
+### Passos:
+1 - Na página de produtos, clicar no nome de um dos produtos disponíveis;  
+2 - Verificar se o sistema direciona para a página de detalhes do produto selecionado;  
+3 - Verificar se o nome, a descrição e o preço do produto são exibidos corretamente.  
+
+### Resultado esperado:
+- O sistema deve apresentar a página de detalhes do produto selecionado;  
+- O nome, a descrição e o preço devem corresponder ao produto selecionado.  
