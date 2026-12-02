@@ -3,6 +3,9 @@ export const standardUser = 'standard_user'
 export const standardPassword = 'secret_sauce'
 export const loginErrorMessage = 'Epic sadface: Username and password do not match any user in this service'
 export const orderCompleteMessage = 'Thank you for your order!'
+export const onesieProductName = 'Sauce Labs Onesie'
+export const onesieProductDescription = 'Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won\'t unravel.'
+export const onesieProductPrice = '$7.99'
 
 export const selectors = {
   username: '[data-test="username"]',
@@ -36,7 +39,10 @@ export const selectors = {
   backToProductsButton: '[data-test="back-to-products"]',
   title: '[data-test="title"]',
   pdfGenerateButton: '[data-test="generate-pdf-order"]',
-  productSortSelector: '[data-test="product-sort-container"]'
+  productSortSelector: '[data-test="product-sort-container"]',
+  productDetailsName: '[data-test="inventory-item-name"]',
+  productDetailsDescription: '[data-test="inventory-item-desc"]',
+  productDetailsPrice: '[data-test="inventory-item-price"]'
 }
 
 export const login = (username, password) => {
@@ -119,4 +125,12 @@ export const orderProductsByPriceHighToLow = () => {
       cy.log(JSON.stringify(sortedPrices))
       expect(prices).to.deep.equal(sortedPrices)
     })
+  }
+
+  export const accessOnesieProductDetailsPage = () => {
+    cy.contains(selectors.productDetailsName, onesieProductName).click()
+    cy.url().should('include', '/inventory-item.html')
+    cy.get(selectors.productDetailsName).should('have.text', onesieProductName)
+    cy.get(selectors.productDetailsDescription).should('have.text', onesieProductDescription)
+    cy.get(selectors.productDetailsPrice).should('have.text', onesieProductPrice)
   }
