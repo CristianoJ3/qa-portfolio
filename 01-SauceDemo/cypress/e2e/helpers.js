@@ -52,85 +52,95 @@ export const login = (username, password) => {
   cy.get(selectors.loginButton).click()
 }
 
-export const completeCheckout = ()  => {
-    cy.get(selectors.shoppingCartBadge).click()
-    cy.get(selectors.checkoutButton).click()
-    cy.get(selectors.checkoutFirstName).type('Dunha')
-    cy.get(selectors.checkoutLastName).type('dos Santos')
-    cy.get(selectors.checkoutPostalCode).type('1234567')
-    cy.get(selectors.continueButton).click()
-    cy.get(selectors.finishButton).click()
-    cy.contains(orderCompleteMessage).should('be.visible')
+export const completeCheckout = () => {
+  cy.get(selectors.shoppingCartBadge).click()
+  cy.get(selectors.checkoutButton).click()
+  cy.get(selectors.checkoutFirstName).type('Dunha')
+  cy.get(selectors.checkoutLastName).type('dos Santos')
+  cy.get(selectors.checkoutPostalCode).type('1234567')
+  cy.get(selectors.continueButton).click()
+  cy.get(selectors.finishButton).click()
+  cy.contains(orderCompleteMessage).should('be.visible')
 }
 
 export const addAllProductsToCart = () => {
-      cy.get(selectors.addToCartBackpackButton).click()
-    cy.get(selectors.addToCartBikeLightButton).click()
-    cy.get(selectors.addToCartFleeceJacketButton).click()
-    cy.get(selectors.addToCartTShirtButton).click()
-    cy.get(selectors.addToCartOnesieButton).click()
-    cy.get(selectors.addToCartAllTheThingsButton).click()
+  cy.get(selectors.addToCartBackpackButton).click()
+  cy.get(selectors.addToCartBikeLightButton).click()
+  cy.get(selectors.addToCartFleeceJacketButton).click()
+  cy.get(selectors.addToCartTShirtButton).click()
+  cy.get(selectors.addToCartOnesieButton).click()
+  cy.get(selectors.addToCartAllTheThingsButton).click()
 }
 
 export const removeAllProductsFromCart = () => {
-    cy.get(selectors.removeFromCartBackpackButton).click()
-    cy.get(selectors.removeFromCartBikeLightButton).click()
-    cy.get(selectors.removeFromCartFleeceJacketButton).click()
-    cy.get(selectors.removeFromCartTShirtButton).click()
-    cy.get(selectors.removeFromCartOnesieButton).click()
-    cy.get(selectors.removeFromCartAllTheThingsButton).click()
+  cy.get(selectors.removeFromCartBackpackButton).click()
+  cy.get(selectors.removeFromCartBikeLightButton).click()
+  cy.get(selectors.removeFromCartFleeceJacketButton).click()
+  cy.get(selectors.removeFromCartTShirtButton).click()
+  cy.get(selectors.removeFromCartOnesieButton).click()
+  cy.get(selectors.removeFromCartAllTheThingsButton).click()
 }
 
 export const orderProductsByNameAZ = () => {
-    cy.get(selectors.productSortSelector).select('az')
-    
-    cy.get(selectors.inventoryItemName).then(($items) => {
-      const names = [...$items].map((item) => item.innerText)
-      const sortedNames = [...names].sort()
+  cy.get(selectors.productSortSelector).select('az')
 
-      expect(names).to.deep.equal(sortedNames)
-    })
-  }
+  cy.get(selectors.inventoryItemName).then(($items) => {
+    const names = [...$items].map((item) => item.innerText)
+    const sortedNames = [...names].sort()
+
+    expect(names).to.deep.equal(sortedNames)
+  })
+}
 
 export const orderProductsByNameZA = () => {
-    cy.get(selectors.productSortSelector).select('za')
-    
-    cy.get(selectors.inventoryItemName).then(($items) => {
-      const names = [...$items].map((item) => item.innerText)
-      const sortedNames = [...names].sort().reverse()
+  cy.get(selectors.productSortSelector).select('za')
 
-      expect(names).to.deep.equal(sortedNames)
-    })
-  }
+  cy.get(selectors.inventoryItemName).then(($items) => {
+    const names = [...$items].map((item) => item.innerText)
+    const sortedNames = [...names].sort().reverse()
+
+    expect(names).to.deep.equal(sortedNames)
+  })
+}
 
 export const orderProductsByPriceLowToHigh = () => {
-    cy.get(selectors.productSortSelector).select('lohi')
+  cy.get(selectors.productSortSelector).select('lohi')
 
-    cy.get(selectors.inventoryItemPrice).then(($prices) => {
-      const prices = [...$prices].map((price) => parseFloat(price.innerText.replace('$', '')))
-      const sortedPrices = [...prices].sort((a, b) => a - b)
-      
-      cy.log(JSON.stringify(sortedPrices))
-      expect(prices).to.deep.equal(sortedPrices)
-    })
+  cy.get(selectors.inventoryItemPrice).then(($prices) => {
+    const prices = [...$prices].map((price) => parseFloat(price.innerText.replace('$', '')))
+    const sortedPrices = [...prices].sort((a, b) => a - b)
+
+    cy.log(JSON.stringify(sortedPrices))
+    expect(prices).to.deep.equal(sortedPrices)
+  })
 }
 
 export const orderProductsByPriceHighToLow = () => {
-    cy.get(selectors.productSortSelector).select('hilo')
+  cy.get(selectors.productSortSelector).select('hilo')
 
-    cy.get(selectors.inventoryItemPrice).then(($prices) => {
-      const prices = [...$prices].map((price) => parseFloat(price.innerText.replace('$', '')))
-      const sortedPrices = [...prices].sort((a, b) => b - a)
-      
-      cy.log(JSON.stringify(sortedPrices))
-      expect(prices).to.deep.equal(sortedPrices)
-    })
-  }
+  cy.get(selectors.inventoryItemPrice).then(($prices) => {
+    const prices = [...$prices].map((price) => parseFloat(price.innerText.replace('$', '')))
+    const sortedPrices = [...prices].sort((a, b) => b - a)
 
-  export const accessOnesieProductDetailsPage = () => {
-    cy.contains(selectors.productDetailsName, onesieProductName).click()
-    cy.url().should('include', '/inventory-item.html')
-    cy.get(selectors.productDetailsName).should('have.text', onesieProductName)
-    cy.get(selectors.productDetailsDescription).should('have.text', onesieProductDescription)
-    cy.get(selectors.productDetailsPrice).should('have.text', onesieProductPrice)
+    cy.log(JSON.stringify(sortedPrices))
+    expect(prices).to.deep.equal(sortedPrices)
+  })
+}
+
+export const productDetails = {
+  [onesieProductName]: {
+    description: onesieProductDescription,
+    price: onesieProductPrice
   }
+}
+
+export const accessProductDetailsPage = (productName) => {
+
+  const product = productDetails[productName]
+
+  cy.contains(selectors.productDetailsName, productName).click()
+  cy.url().should('include', '/inventory-item.html')
+  cy.get(selectors.productDetailsName).should('have.text', productName)
+  cy.get(selectors.productDetailsDescription).should('have.text', product.description)
+  cy.get(selectors.productDetailsPrice).should('have.text', product.price)
+}
