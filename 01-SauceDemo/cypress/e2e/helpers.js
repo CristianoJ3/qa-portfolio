@@ -39,7 +39,8 @@ export const selectors = {
   productSortSelector: '[data-test="product-sort-container"]',
   productDetailsName: '[data-test="inventory-item-name"]',
   productDetailsDescription: '[data-test="inventory-item-desc"]',
-  productDetailsPrice: '[data-test="inventory-item-price"]'
+  productDetailsPrice: '[data-test="inventory-item-price"]',
+  backToProductsButton: '[data-test="back-to-products"]'
 }
 
 export const products = {
