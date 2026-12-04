@@ -13,7 +13,7 @@ import {
   orderProductsByPriceLowToHigh,
   orderProductsByPriceHighToLow,
   accessProductDetailsPage,
-  onesieProductName
+  products
 } from './helpers'
 
 describe('CT-001 - Login bem-sucedido', () => {
@@ -104,6 +104,6 @@ describe('CT-009 - Ordenar produtos por preço (menor para maior e maior para me
 describe('CT-010 - Acessar página de detalhes do produto', () => {
   it('deve acessar a página de detalhes do produto com sucesso', () => {
     login(standardUser, standardPassword)
-    accessProductDetailsPage(onesieProductName)
+    accessProductDetailsPage(products.onesie)
   })
 })
