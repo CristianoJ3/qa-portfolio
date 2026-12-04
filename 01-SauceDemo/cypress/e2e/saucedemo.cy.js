@@ -105,5 +105,7 @@ describe('CT-010 - Acessar página de detalhes do produto', () => {
   it('deve acessar a página de detalhes do produto com sucesso', () => {
     login(standardUser, standardPassword)
     accessProductDetailsPage(products.onesie)
+    cy.get(selectors.backToProductsButton).click()
+    accessProductDetailsPage(products.bikeLight)
   })
 })
