@@ -177,3 +177,14 @@ export const accessProductDetailsPage = (product) => {
   cy.get(selectors.productDetailsDescription).should('have.text', product.description)
   cy.get(selectors.productDetailsPrice).should('have.text', product.price)
 }
+
+export const addAndRemoveProductFromCart = (product) => {
+    
+    accessProductDetailsPage(product)
+    
+    cy.get(selectors.addToCartButton).click()
+    cy.get(selectors.shoppingCartBadge).should('have.text', '1')
+    cy.get(selectors.removeFromCartButton).click()
+    cy.get(selectors.shoppingCartBadge).should('not.exist')
+    cy.get(selectors.backToProductsButton).click()
+}
