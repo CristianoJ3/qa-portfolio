@@ -13,6 +13,7 @@ import {
   orderProductsByPriceLowToHigh,
   orderProductsByPriceHighToLow,
   accessProductDetailsPage,
+  addAndRemoveProductFromCart,
   products
 } from './helpers'
 
@@ -44,7 +45,7 @@ describe('CT-003 - Pedido bem-sucedido', () => {
   })
 })
 
-describe('CT-004 - Falha no login - usuário inválido', () =>{
+describe('CT-004 - Falha no login - usuário inválido', () => {
   it('deve exibir mensagem de erro ao tentar login com usuário inválido', () => {
     cy.visit(standardDomain)
     cy.get(selectors.username).type('abobora').should('not.have.value', standardUser)
@@ -54,7 +55,7 @@ describe('CT-004 - Falha no login - usuário inválido', () =>{
   })
 })
 
-describe('CT-005 - Falha no login - senha inválida', () =>{
+describe('CT-005 - Falha no login - senha inválida', () => {
   it('deve exibir mensagem de erro ao tentar login com senha inválida', () => {
     cy.visit(standardDomain)
     cy.get(selectors.username).type(standardUser)
@@ -112,11 +113,12 @@ describe('CT-010 - Acessar página de detalhes do produto', () => {
 
 describe('CT-011 - Adicionar e remover produtos do carrinho na página de detalhes do produto', () => {
   it('deve adicionar e remover produtos do carrinho na página de detalhes do produto com sucesso', () => {
-    login(standardUser, standardPassword) 
-    accessProductDetailsPage(products.allTheThingsTShirt)
-    cy.get(selectors.addToCartButton).click()
-    cy.get(selectors.shoppingCartBadge).should('have.text', '1')
-    cy.get(selectors.removeFromCartButton).click()
-    cy.get(selectors.shoppingCartBadge).should('not.exist')
-  }) 
+    login(standardUser, standardPassword)
+    accessProductDetailsPage(products.backpack)
+    addAndRemoveProductFromCart(products.bikeLight)
+    addAndRemoveProductFromCart(products.boltTShirt)
+    addAndRemoveProductFromCart(products.fleeceJacket)
+    addAndRemoveProductFromCart(products.onesie)
+    addAndRemoveProductFromCart(products.allTheThingsTShirt)
+  })
 })
