@@ -109,3 +109,14 @@ describe('CT-010 - Acessar página de detalhes do produto', () => {
     accessProductDetailsPage(products.bikeLight)
   })
 })
+
+describe('CT-11 - Adicionar e remover produtos do carrinho na página de detalhes do produto', () => {
+  it('deve adicionar e remover produtos do carrinho na página de detalhes do produto com sucesso', () => {
+    login(standardUser, standardPassword) 
+    accessProductDetailsPage(products.allTheThingsTShirt)
+    cy.get('[data-test="add-to-cart"]').click()
+    cy.get(selectors.shoppingCartBadge).should('have.text', '1')
+    cy.get('[data-test="remove"]').click()
+    cy.get(selectors.shoppingCartBadge).should('not.exist')
+  }) 
+})
