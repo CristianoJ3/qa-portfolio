@@ -165,6 +165,10 @@ export const orderProductsByPriceHighToLow = () => {
 
 export const accessProductDetailsPage = (product) => {
 
+  if (!product) {
+    throw new Error('Produto não encontrado.')
+  }
+  
   cy.contains(selectors.inventoryItemName, product.name).click()
   cy.url().should('include', '/inventory-item.html')
   cy.get(selectors.productDetailsName).should('have.text', product.name)
