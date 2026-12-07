@@ -40,7 +40,9 @@ export const selectors = {
   productDetailsName: '[data-test="inventory-item-name"]',
   productDetailsDescription: '[data-test="inventory-item-desc"]',
   productDetailsPrice: '[data-test="inventory-item-price"]',
-  backToProductsButton: '[data-test="back-to-products"]'
+  backToProductsButton: '[data-test="back-to-products"]',
+  addToCartButton: '[data-test="add-to-cart"]',
+  removeFromCartButton: '[data-test="remove"]'
 }
 
 export const products = {
