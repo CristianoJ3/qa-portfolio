@@ -114,7 +114,7 @@ describe('CT-010 - Acessar página de detalhes do produto', () => {
 describe('CT-011 - Adicionar e remover produtos do carrinho na página de detalhes do produto', () => {
   it('deve adicionar e remover produtos do carrinho na página de detalhes do produto com sucesso', () => {
     login(standardUser, standardPassword)
-    accessProductDetailsPage(products.backpack)
+    addAndRemoveProductFromCart(products.backpack)
     addAndRemoveProductFromCart(products.bikeLight)
     addAndRemoveProductFromCart(products.boltTShirt)
     addAndRemoveProductFromCart(products.fleeceJacket)
