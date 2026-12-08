@@ -4,16 +4,10 @@ export const standardPassword = 'secret_sauce'
 export const loginErrorMessage = 'Epic sadface: Username and password do not match any user in this service'
 export const orderCompleteMessage = 'Thank you for your order!'
 
-export const selectors = {
-  username: '[data-test="username"]',
-  password: '[data-test="password"]',
+export const buttons = {
   loginButton: '[data-test="login-button"]',
   burgerMenuButton: '#react-burger-menu-btn',
   logoutButton: '[data-test="logout-sidebar-link"]',
-  loginErrorMessage: '[data-test="error"]',
-  checkoutFirstName: '[data-test="firstName"]',
-  checkoutLastName: '[data-test="lastName"]',
-  checkoutPostalCode: '[data-test="postalCode"]',
   addToCartBackpackButton: '[data-test="add-to-cart-sauce-labs-backpack"]',
   addToCartBikeLightButton: '[data-test="add-to-cart-sauce-labs-bike-light"]',
   addToCartTShirtButton: '[data-test="add-to-cart-sauce-labs-bolt-t-shirt"]',
@@ -26,23 +20,31 @@ export const selectors = {
   removeFromCartFleeceJacketButton: '[data-test="remove-sauce-labs-fleece-jacket"]',
   removeFromCartOnesieButton: '[data-test="remove-sauce-labs-onesie"]',
   removeFromCartAllTheThingsButton: '[data-test="remove-test.allthethings()-t-shirt-(red)"]',
-  shoppingCartBadge: '[data-test="shopping-cart-badge"]',
-  inventoryItemName: '.inventory_item_name',
-  inventoryItemPrice: '.inventory_item_price',
   checkoutButton: '[data-test="checkout"]',
   continueButton: '[data-test="continue"]',
   finishButton: '[data-test="finish"]',
-  completeHeader: '[data-test="complete-header"]',
   backToProductsButton: '[data-test="back-to-products"]',
-  title: '[data-test="title"]',
   pdfGenerateButton: '[data-test="generate-pdf-order"]',
+  addToCartButton: '[data-test="add-to-cart"]',
+  removeFromCartButton: '[data-test="remove"]'
+}
+
+export const selectors = {
+  username: '[data-test="username"]',
+  password: '[data-test="password"]',
+  loginErrorMessage: '[data-test="error"]',
+  checkoutFirstName: '[data-test="firstName"]',
+  checkoutLastName: '[data-test="lastName"]',
+  checkoutPostalCode: '[data-test="postalCode"]',
+  shoppingCartBadge: '[data-test="shopping-cart-badge"]',
+  inventoryItemName: '.inventory_item_name',
+  inventoryItemPrice: '.inventory_item_price',
+  completeHeader: '[data-test="complete-header"]',
+  title: '[data-test="title"]',
   productSortSelector: '[data-test="product-sort-container"]',
   productDetailsName: '[data-test="inventory-item-name"]',
   productDetailsDescription: '[data-test="inventory-item-desc"]',
-  productDetailsPrice: '[data-test="inventory-item-price"]',
-  backToProductsButton: '[data-test="back-to-products"]',
-  addToCartButton: '[data-test="add-to-cart"]',
-  removeFromCartButton: '[data-test="remove"]'
+  productDetailsPrice: '[data-test="inventory-item-price"]'
 }
 
 export const products = {
@@ -87,36 +89,36 @@ export const login = (username, password) => {
   cy.visit(standardDomain)
   cy.get(selectors.username).type(username)
   cy.get(selectors.password).type(password)
-  cy.get(selectors.loginButton).click()
+  cy.get(buttons.loginButton).click()
 }
 
 export const completeCheckout = () => {
   cy.get(selectors.shoppingCartBadge).click()
-  cy.get(selectors.checkoutButton).click()
+  cy.get(buttons.checkoutButton).click()
   cy.get(selectors.checkoutFirstName).type('Dunha')
   cy.get(selectors.checkoutLastName).type('dos Santos')
   cy.get(selectors.checkoutPostalCode).type('1234567')
-  cy.get(selectors.continueButton).click()
-  cy.get(selectors.finishButton).click()
+  cy.get(buttons.continueButton).click()
+  cy.get(buttons.finishButton).click()
   cy.contains(orderCompleteMessage).should('be.visible')
 }
 
 export const addAllProductsToCart = () => {
-  cy.get(selectors.addToCartBackpackButton).click()
-  cy.get(selectors.addToCartBikeLightButton).click()
-  cy.get(selectors.addToCartFleeceJacketButton).click()
-  cy.get(selectors.addToCartTShirtButton).click()
-  cy.get(selectors.addToCartOnesieButton).click()
-  cy.get(selectors.addToCartAllTheThingsButton).click()
+  cy.get(buttons.addToCartBackpackButton).click()
+  cy.get(buttons.addToCartBikeLightButton).click()
+  cy.get(buttons.addToCartFleeceJacketButton).click()
+  cy.get(buttons.addToCartTShirtButton).click()
+  cy.get(buttons.addToCartOnesieButton).click()
+  cy.get(buttons.addToCartAllTheThingsButton).click()
 }
 
 export const removeAllProductsFromCart = () => {
-  cy.get(selectors.removeFromCartBackpackButton).click()
-  cy.get(selectors.removeFromCartBikeLightButton).click()
-  cy.get(selectors.removeFromCartFleeceJacketButton).click()
-  cy.get(selectors.removeFromCartTShirtButton).click()
-  cy.get(selectors.removeFromCartOnesieButton).click()
-  cy.get(selectors.removeFromCartAllTheThingsButton).click()
+  cy.get(buttons.removeFromCartBackpackButton).click()
+  cy.get(buttons.removeFromCartBikeLightButton).click()
+  cy.get(buttons.removeFromCartFleeceJacketButton).click()
+  cy.get(buttons.removeFromCartTShirtButton).click()
+  cy.get(buttons.removeFromCartOnesieButton).click()
+  cy.get(buttons.removeFromCartAllTheThingsButton).click()
 }
 
 export const orderProductsByNameAZ = () => {
@@ -182,9 +184,9 @@ export const addAndRemoveProductFromCart = (product) => {
     
     accessProductDetailsPage(product)
     
-    cy.get(selectors.addToCartButton).click()
+    cy.get(buttons.addToCartButton).click()
     cy.get(selectors.shoppingCartBadge).should('have.text', '1')
-    cy.get(selectors.removeFromCartButton).click()
+    cy.get(buttons.removeFromCartButton).click()
     cy.get(selectors.shoppingCartBadge).should('not.exist')
-    cy.get(selectors.backToProductsButton).click()
+    cy.get(buttons.backToProductsButton).click()
 }
