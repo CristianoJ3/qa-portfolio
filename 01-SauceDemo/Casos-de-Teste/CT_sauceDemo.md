@@ -8,35 +8,40 @@
 
 **Autor:** Cristiano Junior
 
-**Última atualização:** 02/12/2026
+**Última atualização:** 08/12/2026
 
 ---
 
 ## **CT-001** - Cenário: Realizar o login com sucesso.
 
 ### Pré-Requisito: 
-- Estar na página de login. 
+- Estar na página de login.
+ 
 ### Passos:
 1 - Informar um usuário válido;  
 2 - Informar uma senha válida;  
 3 - Clicar em "Login".
+
 ### Resultado esperado:
 - Realizar o login com sucesso e acessar a página de produtos.
 
 ## **CT-002** - Cenário: Realizar o logout com sucesso.
 
 ### Pré-Requisito: 
-- Estar autenticado no sistema e na página de produtos. 
+- Estar autenticado no sistema e na página de produtos.
+
 ### Passos:
 1 - Abrir o menu de navegação;  
 2 - Clicar em "Logout".
+
 ### Resultado esperado:
 - Realizar o logout com sucesso e retornar para a página de login.
 
 ## **CT-003** - Cenário: Adicionar produtos ao carrinho de compras e realizar a compra com sucesso.
 
 ### Pré-Requisito: 
-- Estar autenticado no sistema e na página de produtos. 
+- Estar autenticado no sistema e na página de produtos.
+
 ### Passos:
 1 - Adicionar um ou mais produtos ao carrinho;  
 2 - Acessar o carrinho;  
@@ -45,28 +50,33 @@
 5 - Finalizar a compra;  
 6 - Gerar o pdf do pedido completo (opcional);  
 7 - Retornar para a página de produtos.
+
 ### Resultado esperado:
 - O sistema deve concluir o pedido e exibir a mensagem de confirmação da compra.
 
 ## **CT-004** - Cenário: Realizar o login com usuário inválido.
 
 ### Pré-Requisito: 
-- O usuário informado não deve estar cadastrado no sistema. 
+- O usuário informado não deve estar cadastrado no sistema.
+
 ### Passos:
 1 - Informar um nome de usuário inválido;  
 2 - Informar uma senha válida;  
 3 - Clicar em "Login".
+
 ### Resultado esperado:
 - Exibir uma mensagem de erro informando que o usuário e a senha não correspondem a uma conta válida.
 
 ## **CT-005** - Cenário: Realizar o login com senha inválida.
 
 ### Pré-Requisito: 
-- O usuário informado deve estar cadastrado no sistema. 
+- O usuário informado deve estar cadastrado no sistema.
+
 ### Passos:
 1 - Informar um nome de usuário válido;  
 2 - Informar uma senha inválida;  
 3 - Clicar em "Login".
+
 ### Resultado esperado:
 - Exibir uma mensagem de erro informando que o usuário e a senha não correspondem a uma conta válida.
 
@@ -86,7 +96,7 @@
 
 ## **CT-007** - Cenário: Remover produtos do carrinho.
 
-### Pré-Requisito:
+### Pré-Requisitos:
 - O usuário deve estar autenticado no sistema.
 - Os seis produtos devem estar disponíveis na página de produtos.
 
@@ -103,7 +113,7 @@
 
 ## **CT-008** - Cenário: Ordenar produtos de A-Z e Z-A.
 
-### Pré-Requisito:
+### Pré-Requisitos:
 - O usuário deve estar autenticado no sistema.
 - Os seis produtos devem estar disponíveis na página de produtos.
 
@@ -119,7 +129,7 @@
 
 ## **CT-009** - Cenário: Ordenar produtos por preço (menor para maior e maior para menor).
 
-### Pré-Requisito:
+### Pré-Requisitos:
 - O usuário deve estar autenticado no sistema.
 - Os seis produtos devem estar disponíveis na página de produtos.
 
@@ -135,7 +145,7 @@
 
 ## **CT-010** - Cenário: Acessar página de detalhes do produto.
 
-### Pré-Requisito:
+### Pré-Requisitos:
 - O usuário deve estar autenticado no sistema.
 - Os seis produtos devem estar disponíveis na página de produtos.
 
@@ -147,3 +157,22 @@
 ### Resultado esperado:
 - O sistema deve apresentar a página de detalhes do produto selecionado;  
 - O nome, a descrição e o preço devem corresponder ao produto selecionado.  
+
+## **CT-011** - Cenário: Adicionar e remover produtos do carrinho na página de detalhes do produto.
+
+### Pré-Requisitos:
+- O usuário deve estar autenticado no sistema.
+- Os seis produtos devem estar disponíveis na página de produtos.
+
+### Passos:
+1 - Clicar no nome de um dos produtos disponíveis e verificar o redirecionamento para a página de detalhes;  
+2 - Adicionar o produto ao carrinho através da página de detalhes;  
+3 - Verificar se o produto foi adicionado ao carrinho com sucesso;  
+4 - Remover o produto do carrinho através da página de detalhes;  
+5 - Verificar se o produto foi removido do carrinho com sucesso;  
+6 - Retornar à página de produtos e repetir dos passos de 1 a 5 para cada produto.  
+
+### Resultado esperado:
+- O sistema deve permitir adicionar o produto ao carrinho através da página de detalhes;  
+- O sistema deve permitir remover o produto do carrinho através da página de detalhes;  
+- O indicador do carrinho deve ser atualizado corretamente após cada operação, exibindo a quantidade de produtos adicionados e desaparecendo após a remoção.  
