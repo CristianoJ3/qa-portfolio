@@ -29,6 +29,7 @@ Os casos de teste estão documentados no arquivo CT_sauceDemo.md, presente em: .
 | CT-008 | Ordenar produtos de A-Z e Z-A |
 | CT-009 | Ordenar produtos por preço (menor para maior e maior para menor) |
 | CT-010 | Acessar página de detalhes do produto |
+| CT-011 | Adicionar e remover produtos do carrinho na página de detalhes do produto |
 
 ## Estrutura do projeto
 
