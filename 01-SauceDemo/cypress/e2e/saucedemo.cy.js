@@ -9,10 +9,8 @@ import {
   completeCheckout,
   addAllProductsToCart,
   removeAllProductsFromCart,
-  orderProductsByNameAZ,
-  orderProductsByNameZA,
-  orderProductsByPriceLowToHigh,
-  orderProductsByPriceHighToLow,
+  orderProductsByName,
+  orderProductsByPrice,
   accessProductDetailsPage,
   addAndRemoveProductFromCart,
   products
@@ -90,16 +88,16 @@ describe('CT-007 - Remover produtos do carrinho', () => {
 describe('CT-008 - Ordenar produtos de A-Z e Z-A', () => {
   it('deve ordenar os produtos de A-Z e Z-A com sucesso', () => {
     login(standardUser, standardPassword)
-    orderProductsByNameAZ()
-    orderProductsByNameZA()
+    orderProductsByName('az')
+    orderProductsByName('za')
   })
 })
 
 describe('CT-009 - Ordenar produtos por preço (menor para maior e maior para menor)', () => {
   it('deve ordenar os produtos por preço (menor para maior e maior para menor) com sucesso', () => {
     login(standardUser, standardPassword)
-    orderProductsByPriceLowToHigh()
-    orderProductsByPriceHighToLow()
+    orderProductsByPrice('lohi')
+    orderProductsByPrice('hilo')
   })
 })
 
