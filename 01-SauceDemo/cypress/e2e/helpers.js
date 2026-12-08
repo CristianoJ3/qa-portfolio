@@ -121,58 +121,53 @@ export const removeAllProductsFromCart = () => {
   cy.get(buttons.removeFromCartAllTheThingsButton).click()
 }
 
-export const orderProductsByNameAZ = () => {
-  cy.get(selectors.productSortSelector).select('az')
+export const orderProductsByName = (option) => {
+  cy.get(selectors.productSortSelector).select(option)
 
-  cy.get(selectors.inventoryItemName).then(($items) => {
-    const names = [...$items].map((item) => item.innerText)
-    const sortedNames = [...names].sort()
+  if (option === 'az') {
+    cy.get(selectors.inventoryItemName).then(($items) => {
+      const names = [...$items].map((item) => item.innerText)
+      const sortedNames = [...names].sort()
 
-    expect(names).to.deep.equal(sortedNames)
-  })
+      expect(names).to.deep.equal(sortedNames)
+    })
+  }
+  else if (option === 'za') {
+    cy.get(selectors.inventoryItemName).then(($items) => {
+      const names = [...$items].map((item) => item.innerText)
+      const sortedNames = [...names].sort().reverse()
+      expect(names).to.deep.equal(sortedNames)
+    })
+  }
 }
 
-export const orderProductsByNameZA = () => {
-  cy.get(selectors.productSortSelector).select('za')
+export const orderProductsByPrice = (option) => {
+  cy.get(selectors.productSortSelector).select(option)
 
-  cy.get(selectors.inventoryItemName).then(($items) => {
-    const names = [...$items].map((item) => item.innerText)
-    const sortedNames = [...names].sort().reverse()
+  if (option === 'lohi') {
+    cy.get(selectors.inventoryItemPrice).then(($prices) => {
+      const prices = [...$prices].map((price) => parseFloat(price.innerText.replace('$', '')))
+      const sortedPrices = [...prices].sort((a, b) => a - b)
 
-    expect(names).to.deep.equal(sortedNames)
-  })
-}
+      cy.log(JSON.stringify(sortedPrices))
+      expect(prices).to.deep.equal(sortedPrices)
+    })
+  }
+  else if (option === 'hilo') {
+    cy.get(selectors.inventoryItemPrice).then(($prices) => {
+      const prices = [...$prices].map((price) => parseFloat(price.innerText.replace('$', '')))
+      const sortedPrices = [...prices].sort((a, b) => b - a)
 
-export const orderProductsByPriceLowToHigh = () => {
-  cy.get(selectors.productSortSelector).select('lohi')
-
-  cy.get(selectors.inventoryItemPrice).then(($prices) => {
-    const prices = [...$prices].map((price) => parseFloat(price.innerText.replace('$', '')))
-    const sortedPrices = [...prices].sort((a, b) => a - b)
-
-    cy.log(JSON.stringify(sortedPrices))
-    expect(prices).to.deep.equal(sortedPrices)
-  })
-}
-
-export const orderProductsByPriceHighToLow = () => {
-  cy.get(selectors.productSortSelector).select('hilo')
-
-  cy.get(selectors.inventoryItemPrice).then(($prices) => {
-    const prices = [...$prices].map((price) => parseFloat(price.innerText.replace('$', '')))
-    const sortedPrices = [...prices].sort((a, b) => b - a)
-
-    cy.log(JSON.stringify(sortedPrices))
-    expect(prices).to.deep.equal(sortedPrices)
-  })
+      cy.log(JSON.stringify(sortedPrices))
+      expect(prices).to.deep.equal(sortedPrices)
+    })
+  }
 }
 
 export const accessProductDetailsPage = (product) => {
-
   if (!product) {
     throw new Error('Produto não encontrado.')
   }
-  
   cy.contains(selectors.inventoryItemName, product.name).click()
   cy.url().should('include', '/inventory-item.html')
   cy.get(selectors.productDetailsName).should('have.text', product.name)
@@ -181,12 +176,12 @@ export const accessProductDetailsPage = (product) => {
 }
 
 export const addAndRemoveProductFromCart = (product) => {
-    
-    accessProductDetailsPage(product)
-    
-    cy.get(buttons.addToCartButton).click()
-    cy.get(selectors.shoppingCartBadge).should('have.text', '1')
-    cy.get(buttons.removeFromCartButton).click()
-    cy.get(selectors.shoppingCartBadge).should('not.exist')
-    cy.get(buttons.backToProductsButton).click()
+
+  accessProductDetailsPage(product)
+
+  cy.get(buttons.addToCartButton).click()
+  cy.get(selectors.shoppingCartBadge).should('have.text', '1')
+  cy.get(buttons.removeFromCartButton).click()
+  cy.get(selectors.shoppingCartBadge).should('not.exist')
+  cy.get(buttons.backToProductsButton).click()
 }
