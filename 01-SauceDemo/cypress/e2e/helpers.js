@@ -131,12 +131,12 @@ export const orderProductsByName = (option) => {
 
     if (option === 'az') {
       sortedNames = [...names].sort()
-      expect(names).to.deep.equal(sortedNames)
     }
     else if (option === 'za') {
       sortedNames = [...names].sort().reverse()
-      expect(names).to.deep.equal(sortedNames)
     }
+    expect(names).to.deep.equal(sortedNames)
+
   })
 }
 
