@@ -124,21 +124,20 @@ export const removeAllProductsFromCart = () => {
 export const orderProductsByName = (option) => {
   cy.get(selectors.productSortSelector).select(option)
 
-  if (option === 'az') {
-    cy.get(selectors.inventoryItemName).then(($items) => {
-      const names = [...$items].map((item) => item.innerText)
-      const sortedNames = [...names].sort()
+  cy.get(selectors.inventoryItemName).then(($items) => {
+    const names = [...$items].map((item) => item.innerText)
 
+    let sortedNames
+
+    if (option === 'az') {
+      sortedNames = [...names].sort()
       expect(names).to.deep.equal(sortedNames)
-    })
-  }
-  else if (option === 'za') {
-    cy.get(selectors.inventoryItemName).then(($items) => {
-      const names = [...$items].map((item) => item.innerText)
-      const sortedNames = [...names].sort().reverse()
+    }
+    else if (option === 'za') {
+      sortedNames = [...names].sort().reverse()
       expect(names).to.deep.equal(sortedNames)
-    })
-  }
+    }
+  })
 }
 
 export const orderProductsByPrice = (option) => {
