@@ -143,24 +143,20 @@ export const orderProductsByName = (option) => {
 export const orderProductsByPrice = (option) => {
   cy.get(selectors.productSortSelector).select(option)
 
-  if (option === 'lohi') {
-    cy.get(selectors.inventoryItemPrice).then(($prices) => {
-      const prices = [...$prices].map((price) => parseFloat(price.innerText.replace('$', '')))
-      const sortedPrices = [...prices].sort((a, b) => a - b)
+  cy.get(selectors.inventoryItemPrice).then(($prices) => {
+    const prices = [...$prices].map((price) => parseFloat(price.innerText.replace('$', '')))
 
-      cy.log(JSON.stringify(sortedPrices))
-      expect(prices).to.deep.equal(sortedPrices)
-    })
-  }
-  else if (option === 'hilo') {
-    cy.get(selectors.inventoryItemPrice).then(($prices) => {
-      const prices = [...$prices].map((price) => parseFloat(price.innerText.replace('$', '')))
-      const sortedPrices = [...prices].sort((a, b) => b - a)
+    let sortedPrices
 
-      cy.log(JSON.stringify(sortedPrices))
-      expect(prices).to.deep.equal(sortedPrices)
-    })
-  }
+    if (option === 'lohi') {
+      sortedPrices = [...prices].sort((a, b) => a - b)
+    }
+    else if (option === 'hilo') {
+      sortedPrices = [...prices].sort((a, b) => b - a)
+    }
+    cy.log(JSON.stringify(sortedPrices))
+    expect(prices).to.deep.equal(sortedPrices)
+  })
 }
 
 export const accessProductDetailsPage = (product) => {
