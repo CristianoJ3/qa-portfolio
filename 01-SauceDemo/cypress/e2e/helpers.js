@@ -85,14 +85,14 @@ export const products = {
   }
 }
 
-export const login = (username, password) => {
+const login = (username, password) => {
   cy.visit(standardDomain)
   cy.get(selectors.username).type(username)
   cy.get(selectors.password).type(password)
   cy.get(buttons.loginButton).click()
 }
 
-export const completeCheckout = () => {
+const completeCheckout = () => {
   cy.get(selectors.shoppingCartBadge).click()
   cy.get(buttons.checkoutButton).click()
   cy.get(selectors.checkoutFirstName).type('Dunha')
@@ -103,7 +103,7 @@ export const completeCheckout = () => {
   cy.contains(orderCompleteMessage).should('be.visible')
 }
 
-export const addAllProductsToCart = () => {
+const addAllProductsToCart = () => {
   cy.get(buttons.addToCartBackpackButton).click()
   cy.get(buttons.addToCartBikeLightButton).click()
   cy.get(buttons.addToCartFleeceJacketButton).click()
@@ -112,7 +112,7 @@ export const addAllProductsToCart = () => {
   cy.get(buttons.addToCartAllTheThingsButton).click()
 }
 
-export const removeAllProductsFromCart = () => {
+const removeAllProductsFromCart = () => {
   cy.get(buttons.removeFromCartBackpackButton).click()
   cy.get(buttons.removeFromCartBikeLightButton).click()
   cy.get(buttons.removeFromCartFleeceJacketButton).click()
@@ -121,7 +121,7 @@ export const removeAllProductsFromCart = () => {
   cy.get(buttons.removeFromCartAllTheThingsButton).click()
 }
 
-export const orderProductsByName = (option) => {
+const orderProductsByName = (option) => {
   cy.get(selectors.productSortSelector).select(option)
 
   cy.get(selectors.inventoryItemName).then(($items) => {
@@ -140,7 +140,7 @@ export const orderProductsByName = (option) => {
   })
 }
 
-export const orderProductsByPrice = (option) => {
+const orderProductsByPrice = (option) => {
   cy.get(selectors.productSortSelector).select(option)
 
   cy.get(selectors.inventoryItemPrice).then(($prices) => {
@@ -159,7 +159,7 @@ export const orderProductsByPrice = (option) => {
   })
 }
 
-export const accessProductDetailsPage = (product) => {
+const accessProductDetailsPage = (product) => {
   if (!product) {
     throw new Error('Produto não encontrado.')
   }
@@ -170,7 +170,7 @@ export const accessProductDetailsPage = (product) => {
   cy.get(selectors.productDetailsPrice).should('have.text', product.price)
 }
 
-export const addAndRemoveProductFromCart = (product) => {
+const addAndRemoveProductFromCart = (product) => {
 
   accessProductDetailsPage(product)
 
@@ -179,4 +179,15 @@ export const addAndRemoveProductFromCart = (product) => {
   cy.get(buttons.removeFromCartButton).click()
   cy.get(selectors.shoppingCartBadge).should('not.exist')
   cy.get(buttons.backToProductsButton).click()
+}
+
+export const functions = {
+  login,
+  completeCheckout,
+  addAllProductsToCart,
+  removeAllProductsFromCart,
+  orderProductsByName,
+  orderProductsByPrice,
+  accessProductDetailsPage,
+  addAndRemoveProductFromCart
 }
