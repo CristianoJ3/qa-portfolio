@@ -1,8 +1,10 @@
-export const standardDomain = 'https://www.saucedemo.com/'
-export const standardUser = 'standard_user'
-export const standardPassword = 'secret_sauce'
-export const loginErrorMessage = 'Epic sadface: Username and password do not match any user in this service'
-export const orderCompleteMessage = 'Thank you for your order!'
+export const config = {
+  standardDomain: 'https://www.saucedemo.com/',
+  standardUser: 'standard_user',
+  standardPassword: 'secret_sauce',
+  loginErrorMessage: 'Epic sadface: Username and password do not match any user in this service',
+  orderCompleteMessage: 'Thank you for your order!'
+}
 
 export const buttons = {
   loginButton: '[data-test="login-button"]',
