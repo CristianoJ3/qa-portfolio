@@ -5,27 +5,20 @@ import {
   loginErrorMessage,
   selectors,
   buttons,
-  login,
-  completeCheckout,
-  addAllProductsToCart,
-  removeAllProductsFromCart,
-  orderProductsByName,
-  orderProductsByPrice,
-  accessProductDetailsPage,
-  addAndRemoveProductFromCart,
-  products
+  products,
+  functions
 } from './helpers'
 
 describe('CT-001 - Login bem-sucedido', () => {
   it('deve realizar o login com credenciais válidas', () => {
-    login(standardUser, standardPassword)
+    functions.login(standardUser, standardPassword)
     cy.url().should('include', '/inventory.html')
   })
 })
 
 describe('CT-002 - Logout bem-sucedido', () => {
   it('deve realizar o logout com sucesso', () => {
-    login(standardUser, standardPassword)
+    functions.login(standardUser, standardPassword)
     cy.get(buttons.burgerMenuButton).click()
     cy.get(buttons.logoutButton).click()
     cy.url().should('eq', standardDomain)
@@ -34,10 +27,10 @@ describe('CT-002 - Logout bem-sucedido', () => {
 
 describe('CT-003 - Pedido bem-sucedido', () => {
   it('deve completar o pedido com sucesso', () => {
-    login(standardUser, standardPassword)
+    functions.login(standardUser, standardPassword)
     cy.get(buttons.addToCartBackpackButton).click()
     cy.get(buttons.addToCartTShirtButton).click()
-    completeCheckout()
+    functions.completeCheckout()
     cy.get(buttons.pdfGenerateButton).click()
     cy.get(buttons.backToProductsButton).click()
     cy.get(selectors.title).should('have.text', 'Products')
@@ -66,8 +59,8 @@ describe('CT-005 - Falha no login - senha inválida', () => {
 
 describe('CT-006 - Adicionar produtos ao carrinho', () => {
   it('deve adicionar produtos ao carrinho com sucesso', () => {
-    login(standardUser, standardPassword)
-    addAllProductsToCart()
+    functions.login(standardUser, standardPassword)
+    functions.addAllProductsToCart()
     cy.get(selectors.shoppingCartBadge).should('have.text', '6')
     cy.get(selectors.shoppingCartBadge).click()
     cy.get(selectors.inventoryItemName).should('have.length', 6)
@@ -76,10 +69,10 @@ describe('CT-006 - Adicionar produtos ao carrinho', () => {
 
 describe('CT-007 - Remover produtos do carrinho', () => {
   it('deve remover produtos do carrinho com sucesso', () => {
-    login(standardUser, standardPassword)
-    addAllProductsToCart()
+    functions.login(standardUser, standardPassword)
+    functions.addAllProductsToCart()
     cy.get(selectors.shoppingCartBadge).click()
-    removeAllProductsFromCart()
+    functions.removeAllProductsFromCart()
     cy.get(selectors.shoppingCartBadge).should('not.exist')
     cy.get(selectors.inventoryItemName).should('not.exist')
   })
@@ -87,37 +80,37 @@ describe('CT-007 - Remover produtos do carrinho', () => {
 
 describe('CT-008 - Ordenar produtos de A-Z e Z-A', () => {
   it('deve ordenar os produtos de A-Z e Z-A com sucesso', () => {
-    login(standardUser, standardPassword)
-    orderProductsByName('az')
-    orderProductsByName('za')
+    functions.login(standardUser, standardPassword)
+    functions.orderProductsByName('az')
+    functions.orderProductsByName('za')
   })
 })
 
 describe('CT-009 - Ordenar produtos por preço (menor para maior e maior para menor)', () => {
   it('deve ordenar os produtos por preço (menor para maior e maior para menor) com sucesso', () => {
-    login(standardUser, standardPassword)
-    orderProductsByPrice('lohi')
-    orderProductsByPrice('hilo')
+    functions.login(standardUser, standardPassword)
+    functions.orderProductsByPrice('lohi')
+    functions.orderProductsByPrice('hilo')
   })
 })
 
 describe('CT-010 - Acessar página de detalhes do produto', () => {
   it('deve acessar a página de detalhes do produto com sucesso', () => {
-    login(standardUser, standardPassword)
-    accessProductDetailsPage(products.onesie)
+    functions.login(standardUser, standardPassword)
+    functions.accessProductDetailsPage(products.onesie)
     cy.get(buttons.backToProductsButton).click()
-    accessProductDetailsPage(products.bikeLight)
+    functions.accessProductDetailsPage(products.bikeLight)
   })
 })
 
 describe('CT-011 - Adicionar e remover produtos do carrinho na página de detalhes do produto', () => {
   it('deve adicionar e remover produtos do carrinho na página de detalhes do produto com sucesso', () => {
-    login(standardUser, standardPassword)
-    addAndRemoveProductFromCart(products.backpack)
-    addAndRemoveProductFromCart(products.bikeLight)
-    addAndRemoveProductFromCart(products.boltTShirt)
-    addAndRemoveProductFromCart(products.fleeceJacket)
-    addAndRemoveProductFromCart(products.onesie)
-    addAndRemoveProductFromCart(products.allTheThingsTShirt)
+    functions.login(standardUser, standardPassword)
+    functions.addAndRemoveProductFromCart(products.backpack)
+    functions.addAndRemoveProductFromCart(products.bikeLight)
+    functions.addAndRemoveProductFromCart(products.boltTShirt)
+    functions.addAndRemoveProductFromCart(products.fleeceJacket)
+    functions.addAndRemoveProductFromCart(products.onesie)
+    functions.addAndRemoveProductFromCart(products.allTheThingsTShirt)
   })
 })
