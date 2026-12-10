@@ -88,7 +88,7 @@ export const products = {
 }
 
 const login = (username, password) => {
-  cy.visit(standardDomain)
+  cy.visit(config.standardDomain)
   cy.get(selectors.username).type(username)
   cy.get(selectors.password).type(password)
   cy.get(buttons.loginButton).click()
@@ -102,7 +102,7 @@ const completeCheckout = () => {
   cy.get(selectors.checkoutPostalCode).type('1234567')
   cy.get(buttons.continueButton).click()
   cy.get(buttons.finishButton).click()
-  cy.contains(orderCompleteMessage).should('be.visible')
+  cy.contains(config.orderCompleteMessage).should('be.visible')
 }
 
 const addAllProductsToCart = () => {
