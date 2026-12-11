@@ -28,7 +28,9 @@ export const buttons = {
   backToProductsButton: '[data-test="back-to-products"]',
   pdfGenerateButton: '[data-test="generate-pdf-order"]',
   addToCartButton: '[data-test="add-to-cart"]',
-  removeFromCartButton: '[data-test="remove"]'
+  removeFromCartButton: '[data-test="remove"]',
+  dinamicCatalogSidebarLink: '[data-test="dynamic-catalog-sidebar-link"]',
+  dinamicCatalogLazyLoadLink: '[data-test="dynamic-catalog-lazy-load-link"]'  
 }
 
 export const selectors = {
