@@ -112,12 +112,12 @@ describe('CT-011 - Adicionar e remover produtos do carrinho na página de detalh
   })
 })
 
-describe('CT-012 - Teste dde scroll infinito', () => {
-  it('deve adicionar e remover produtos do carrinho na página de detalhes do produto com sucesso', () => {
+describe('CT-012 - Teste de scroll infinito', () => {
+  it('deve carregar mais produtos ao rolar a página', () => {
     functions.login(config.standardUser, config.standardPassword)
     cy.get(buttons.burgerMenuButton).click()
-    cy.get('[data-test="dynamic-catalog-sidebar-link"]').click()
-    cy.get('[data-test="dynamic-catalog-lazy-load-link"]').click()
+    cy.get(buttons.dinamicCatalogSidebarLink).click()
+    cy.get(buttons.dinamicCatalogLazyLoadLink).click()
     cy.scrollTo('bottom')
   })
 })
