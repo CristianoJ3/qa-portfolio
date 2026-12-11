@@ -111,3 +111,13 @@ describe('CT-011 - Adicionar e remover produtos do carrinho na página de detalh
     functions.addAndRemoveProductFromCart(products.allTheThingsTShirt)
   })
 })
+
+describe('CT-012 - Teste dde scroll infinito', () => {
+  it('deve adicionar e remover produtos do carrinho na página de detalhes do produto com sucesso', () => {
+    functions.login(config.standardUser, config.standardPassword)
+    cy.get(buttons.burgerMenuButton).click()
+    cy.get('[data-test="dynamic-catalog-sidebar-link"]').click()
+    cy.get('[data-test="dynamic-catalog-lazy-load-link"]').click()
+    cy.scrollTo('bottom')
+  })
+})
