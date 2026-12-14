@@ -112,7 +112,7 @@ describe('CT-011 - Adicionar e remover produtos do carrinho na página de detalh
   })
 })
 
-describe('CT-012 - Teste de scroll infinito', () => {
+describe('CT-012 - Validar carregamento de produtos com scroll infinito', () => {
   it('deve carregar mais produtos ao rolar a página', () => {
     functions.login(config.standardUser, config.standardPassword)
     cy.get(buttons.burgerMenuButton).click()
