@@ -118,6 +118,12 @@ describe('CT-012 - Teste de scroll infinito', () => {
     cy.get(buttons.burgerMenuButton).click()
     cy.get(buttons.dinamicCatalogSidebarLink).click()
     cy.get(buttons.dinamicCatalogLazyLoadLink).click()
-    cy.scrollTo('bottom')
+
+    let i = 0
+    while (i <= 5) {
+      cy.wait(1000)
+      cy.scrollTo('bottom')
+      i++
+    }
   })
 })
