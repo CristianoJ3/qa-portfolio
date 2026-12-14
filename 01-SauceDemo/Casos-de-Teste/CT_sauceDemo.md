@@ -8,7 +8,7 @@
 
 **Autor:** Cristiano Junior
 
-**Última atualização:** 08/12/2026
+**Última atualização:** 14/12/2026
 
 ---
 
@@ -176,3 +176,18 @@
 - O sistema deve permitir adicionar o produto ao carrinho através da página de detalhes;  
 - O sistema deve permitir remover o produto do carrinho através da página de detalhes;  
 - O indicador do carrinho deve ser atualizado corretamente após cada operação, exibindo a quantidade de produtos adicionados e desaparecendo após a remoção.  
+
+## **CT-012** - Cenário: Validar carregamento de produtos com scroll infinito.
+
+### Pré-Requisitos:
+- O usuário deve estar autenticado no sistema.
+
+### Passos:
+1 - Abrir o menu de navegação;  
+2 - Clicar em "Dynamic Catalog";  
+3 - Clicar na opção "Lazy Load";  
+4 - Aguardar um segundo e posicionar o scroll ao final da página;  
+5 - Repetir a espera e a rolagem até completar seis execuções.
+
+### Resultado esperado:
+- O sistema deve carregar novos produtos automaticamente conforme a página é rolada, permitindo a continuidade do carregamento.
