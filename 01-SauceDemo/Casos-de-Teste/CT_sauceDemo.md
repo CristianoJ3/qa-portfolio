@@ -2,13 +2,13 @@
 
 **Sistema:** SauceDemo
 
-**Funcionalidade:** Autenticação e fluxo de compra
+**Funcionalidade:** Autenticação, navegação e fluxo de compra
 
 **Versão:** Atual
 
 **Autor:** Cristiano Junior
 
-**Última atualização:** 14/12/2026
+**Última atualização:** 15/12/2026
 
 ---
 
