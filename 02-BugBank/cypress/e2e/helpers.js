@@ -1,10 +1,12 @@
-export const standardDomain = 'https://bugbank.netlify.app/'
-export const standardPassword = 'Teste@123'
-export const alternativePassword = 'Abobora@234'
-export const successfulRegistrationMessage = /A conta \d+-\d+ foi criada com sucesso/
-export const invalidEmailFormatMessage = 'Formato inválido'
-export const passwordMismatchMessage = 'As senhas não são iguais.'
-export const emptyNameFieldMessage = 'Nome não pode ser vazio.'
+export const config = {
+    standardDomain: 'https://bugbank.netlify.app/',
+    standardPassword: 'Teste@123',
+    alternativePassword: 'Abobora@234',
+    successfulRegistrationMessage: /A conta \d+-\d+ foi criada com sucesso/,
+    invalidEmailFormatMessage: 'Formato inválido',
+    passwordMismatchMessage: 'As senhas não são iguais.',
+    emptyNameFieldMessage: 'Nome não pode ser vazio.'
+}
 
 export const selectors = {
     email: '[name="email"]',
