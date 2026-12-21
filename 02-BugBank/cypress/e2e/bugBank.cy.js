@@ -1,6 +1,7 @@
 import { 
   config,
-  selectors
+  selectors,
+  functions
  } from './helpers.js'
 
 describe('CT-001 - Cadastrar novo usuário com email válido', () =>{
@@ -70,4 +71,12 @@ describe('CT-005 - Cadastrar novo usuário com campo nome vazio', () =>{
     cy.contains(selectors.registerButton, 'Cadastrar').click()
     cy.contains(config.emptyNameFieldMessage).should('be.visible')
     })
+})
+
+describe('CT-006 - Login bem-sucedido', () => {
+  it('deve realizar o login com credenciais válidas', () => {
+    functions.register()
+    functions.login('firstTest@example.com', config.standardPassword)
+    //cy.url().should('include', '/inventory.html')
+  })
 })
