@@ -8,7 +8,7 @@
 
 **Autor:** Cristiano Junior
 
-**Última atualização:** 17/11/2026
+**Última atualização:** 21/12/2026
 
 ---
 
@@ -16,6 +16,7 @@
 
 ### Pré-Requisito: 
 - O e-mail informado não deve estar previamente cadastrado no sistema. 
+
 ### Passos:
 1 - Clicar no botão Registrar para acessar o formulário de cadastro;  
 2 - Informar um e-mail válido;  
@@ -23,7 +24,8 @@
 4 - Informar uma senha válida;  
 5 - Confirmar a senha;  
 6 - Definir se a conta será criada com saldo;  
-7 - Clicar em ‘Cadastrar’.
+7 - Clicar em ‘Cadastrar’.  
+
 ### Resultado esperado:
 - O sistema deve cadastrar o usuário com sucesso e exibir uma mensagem de confirmação contendo o número da conta criada.
 
@@ -31,6 +33,7 @@
 
 ### Pré-Requisito: 
 - Deve existir uma conta previamente cadastrada utilizando o e-mail informado. 
+
 ### Passos:
 1 - Clicar no botão Registrar para acessar o formulário de cadastro;  
 2 - Informar um e-mail já existente;  
@@ -38,7 +41,8 @@
 4 - Informar uma senha válida;  
 5 - Confirmar a senha;  
 6 - Definir se a conta será criada com saldo;  
-7 - Clicar em ‘Cadastrar’.
+7 - Clicar em ‘Cadastrar’.  
+
 ### Resultado esperado:
 - O sistema deve exibir uma mensagem indicando que o e-mail informado já está cadastrado e não permitir o registro da conta.
 
@@ -46,6 +50,7 @@
 
 ### Pré-Requisito: 
 - O e-mail informado não deve estar previamente cadastrado no sistema. 
+
 ### Passos:
 1 - Clicar no botão Registrar para acessar o formulário de cadastro;  
 2 - Informar um e-mail válido;  
@@ -53,7 +58,8 @@
 4 - Informar uma senha válida;  
 5 - Informar uma senha diferente no campo ‘Confirmação senha’;  
 6 - Definir se a conta será criada com saldo;  
-7 - Clicar em ‘Cadastrar’.
+7 - Clicar em ‘Cadastrar’.  
+
 ### Resultado esperado:
 - O sistema deve exibir uma mensagem indicando que as senhas informadas não são iguais e não permitir o registro da conta.
 
@@ -61,6 +67,7 @@
 
 ### Pré-Requisito: 
 - Não há pré-requisitos. 
+
 ### Passos:
 1 - Clicar no botão Registrar para acessar o formulário de cadastro;  
 2 - Informar um e-mail com formato inválido;  
@@ -68,7 +75,8 @@
 4 - Informar uma senha válida;  
 5 - Confirmar a senha;  
 6 - Definir se a conta será criada com saldo;  
-7 - Clicar em ‘Cadastrar’.
+7 - Clicar em ‘Cadastrar’.  
+
 ### Resultado esperado:
 - O sistema deve destacar o campo ‘e-mail’, exibir mensagem de erro indicando formato inválido e não permitir o cadastro.
 
@@ -76,6 +84,7 @@
 
 ### Pré-Requisito: 
 - Preencher os campos ‘E-mail’, ‘Senha’ e ‘Confirmação senha’ corretamente. 
+
 ### Passos:
 1 - Clicar no botão Registrar para acessar o formulário de cadastro;  
 2 - Informar um e-mail válido;  
@@ -83,6 +92,20 @@
 4 - Informar uma senha válida;  
 5 - Confirmar a senha;  
 6 - Definir se a conta será criada com saldo;  
-7 - Clicar em ‘Cadastrar’.
+7 - Clicar em ‘Cadastrar’.  
+
 ### Resultado esperado:
 - O sistema deve exibir uma mensagem indicando que o campo ‘Nome’ não pode estar vazio e não permitir o registro.
+
+## **CT-006** - Cenário: Realizar o login com sucesso.
+
+### Pré-Requisito: 
+- Estar na página de login.
+ 
+### Passos:
+1 - Informar um e-mail válido;  
+2 - Informar uma senha válida;  
+3 - Clicar em "Acessar".
+
+### Resultado esperado:
+- Realizar o login com sucesso e acessar a página de usuário.
