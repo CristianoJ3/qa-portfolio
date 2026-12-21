@@ -16,3 +16,26 @@ export const selectors = {
     toggleAddBalance: '#toggleAddBalance',
     registerButton: 'button'
 }
+
+const register = () => {
+    cy.visit(config.standardDomain)
+    cy.contains(selectors.registerButton, 'Registrar').click()
+    cy.get(selectors.email).last().type('firstTest@example.com')
+    cy.get(selectors.name).type('Maria')
+    cy.get(selectors.password).last().type(config.standardPassword)
+    cy.get(selectors.passwordConfirmation).type(config.standardPassword)
+    cy.get(selectors.toggleAddBalance).click()
+    cy.contains(selectors.registerButton, 'Cadastrar').click()
+}
+
+const login = (username, password) => {
+    cy.visit(config.standardDomain)
+    cy.get(selectors.email).first().type(username)
+    cy.get(selectors.password).first().type(password)
+    cy.contains(selectors.registerButton, "Acessar").click()
+}
+
+export const functions = {
+    register,
+    login
+}
