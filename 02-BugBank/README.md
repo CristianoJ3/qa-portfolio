@@ -24,6 +24,7 @@ Os casos de teste estão documentados no arquivo CT_Cadastro_Usuario.md, present
 | CT-003 | Cadastro com senhas diferentes |
 | CT-004 | Cadastro com e-mail em formato inválido |
 | CT-005 | Cadastro sem informar o campo Nome |
+| CT-006 | Realizar login com sucesso |
 
 ## Estrutura do projeto
 
