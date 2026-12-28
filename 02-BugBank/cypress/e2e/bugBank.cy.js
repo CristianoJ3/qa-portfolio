@@ -75,7 +75,7 @@ describe('CT-005 - Cadastrar novo usuário com campo nome vazio', () => {
 
 describe('CT-006 - Login bem-sucedido', () => {
   it('deve realizar o login com credenciais válidas', () => {
-    functions.register()
+    functions.register('firstTest@example.com', 'Maria', config.standardPassword)
     functions.login('firstTest@example.com', config.standardPassword)
     cy.url().should('include', '/home')
   })
