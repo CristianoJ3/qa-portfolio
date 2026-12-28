@@ -17,13 +17,13 @@ export const selectors = {
     registerButton: 'button'
 }
 
-const register = () => {
+const register = (email, nome, password) => {
     cy.visit(config.standardDomain)
     cy.contains(selectors.registerButton, 'Registrar').click()
-    cy.get(selectors.email).last().type('firstTest@example.com')
-    cy.get(selectors.name).type('Maria')
-    cy.get(selectors.password).last().type(config.standardPassword)
-    cy.get(selectors.passwordConfirmation).type(config.standardPassword)
+    cy.get(selectors.email).last().type(email)
+    cy.get(selectors.name).type(nome)
+    cy.get(selectors.password).last().type(password)
+    cy.get(selectors.passwordConfirmation).type(password).should('have.value', password)
     cy.get(selectors.toggleAddBalance).click()
     cy.contains(selectors.registerButton, 'Cadastrar').click()
 }
