@@ -1,10 +1,10 @@
-import { 
+import {
   config,
   selectors,
   functions
- } from './helpers.js'
+} from './helpers.js'
 
-describe('CT-001 - Cadastrar novo usuário com email válido', () =>{
+describe('CT-001 - Cadastrar novo usuário com email válido', () => {
   it('deve realizar o cadastro com sucesso', () => {
     cy.visit(config.standardDomain)
     cy.contains(selectors.registerButton, 'Registrar').click()
@@ -15,10 +15,10 @@ describe('CT-001 - Cadastrar novo usuário com email válido', () =>{
     cy.get(selectors.toggleAddBalance).click()
     cy.contains(selectors.registerButton, 'Cadastrar').click()
     cy.contains(config.successfulRegistrationMessage).should('be.visible')
-    })
+  })
 })
 
-describe('CT-002 - Cadastrar novo usuário com email previamente cadastrado', () =>{
+describe('CT-002 - Cadastrar novo usuário com email previamente cadastrado', () => {
   it('não deve permitir o cadastro com email já existente', () => {
     cy.visit(config.standardDomain)
     cy.contains(selectors.registerButton, 'Registrar').click()
@@ -29,10 +29,10 @@ describe('CT-002 - Cadastrar novo usuário com email previamente cadastrado', ()
     cy.get(selectors.toggleAddBalance).click()
     cy.contains(selectors.registerButton, 'Cadastrar').click()
     cy.contains(config.successfulRegistrationMessage).should('not.exist')
-    })
+  })
 })
 
-describe('CT-003 - Cadastrar novo usuário utilizando senha diferente na confirmação de senha', () =>{
+describe('CT-003 - Cadastrar novo usuário utilizando senha diferente na confirmação de senha', () => {
   it('não deve permitir o cadastro com senha diferente na confirmação de senha', () => {
     cy.visit(config.standardDomain)
     cy.contains(selectors.registerButton, 'Registrar').click()
@@ -46,7 +46,7 @@ describe('CT-003 - Cadastrar novo usuário utilizando senha diferente na confirm
   })
 })
 
-describe('CT-004 - Cadastrar novo usuário utilizando um e-mail em formato inválido', () =>{
+describe('CT-004 - Cadastrar novo usuário utilizando um e-mail em formato inválido', () => {
   it('não deve permitir o cadastro com email em formato inválido', () => {
     cy.visit(config.standardDomain)
     cy.contains(selectors.registerButton, 'Registrar').click()
@@ -60,7 +60,7 @@ describe('CT-004 - Cadastrar novo usuário utilizando um e-mail em formato invá
   })
 })
 
-describe('CT-005 - Cadastrar novo usuário com campo nome vazio', () =>{
+describe('CT-005 - Cadastrar novo usuário com campo nome vazio', () => {
   it('não deve permitir o cadastro com nome vazio', () => {
     cy.visit(config.standardDomain)
     cy.contains(selectors.registerButton, 'Registrar').click()
@@ -70,13 +70,13 @@ describe('CT-005 - Cadastrar novo usuário com campo nome vazio', () =>{
     cy.get(selectors.toggleAddBalance).click()
     cy.contains(selectors.registerButton, 'Cadastrar').click()
     cy.contains(config.emptyNameFieldMessage).should('be.visible')
-    })
+  })
 })
 
 describe('CT-006 - Login bem-sucedido', () => {
   it('deve realizar o login com credenciais válidas', () => {
     functions.register()
     functions.login('firstTest@example.com', config.standardPassword)
-    //cy.url().should('include', '/inventory.html')
+    cy.url().should('include', '/home')
   })
 })
