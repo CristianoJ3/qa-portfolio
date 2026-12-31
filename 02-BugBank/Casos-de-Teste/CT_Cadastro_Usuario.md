@@ -8,7 +8,7 @@
 
 **Autor:** Cristiano Junior
 
-**Última atualização:** 21/12/2026
+**Última atualização:** 31/12/2026
 
 ---
 
@@ -109,3 +109,16 @@
 
 ### Resultado esperado:
 - Realizar o login com sucesso e acessar a página de usuário.
+
+## **CT-007** - Cenário: Login com senha em branco.
+
+### Pré-Requisito: 
+- Estar na página de login.
+ 
+### Passos:
+1 - Informar um e-mail válido;  
+2 - Deixar campo senha em branco;  
+3 - Clicar em "Acessar".
+
+### Resultado esperado:
+- Sistema deve emitir mensagem de 'campo obrigatório' e não realizar o login.
