@@ -36,7 +36,13 @@ const register = (email, nome, password, passwordConfirmation) => {
 const login = (username, password) => {
     cy.visit(config.standardDomain)
     cy.get(selectors.email).first().type(username)
-    cy.get(selectors.password).first().type(password)
+    
+    if (password) {
+        cy.get(selectors.password).first().type(password)
+    } else {
+        cy.get(selectors.password).first().clear()
+    }
+    
     cy.contains(selectors.registerButton, "Acessar").click()
 }
 
