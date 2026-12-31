@@ -46,3 +46,11 @@ describe('CT-006 - Login bem-sucedido', () => {
     cy.url().should('include', '/home')
   })
 })
+
+describe('CT-007 - Login com senha em branco', () => {
+  it('não deve permitir o login com senha em branco', () => {
+    functions.register('firstTest@example.com', 'Maria', config.standardPassword, config.standardPassword)
+    functions.login('firstTest@example.com', '')
+    cy.contains(config.invalidPasswordMessage).should('be.visible')
+  })
+})
