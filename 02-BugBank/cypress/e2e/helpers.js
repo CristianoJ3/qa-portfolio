@@ -5,7 +5,8 @@ export const config = {
     successfulRegistrationMessage: /A conta \d+-\d+ foi criada com sucesso/,
     invalidEmailFormatMessage: 'Formato inválido',
     passwordMismatchMessage: 'As senhas não são iguais.',
-    emptyNameFieldMessage: 'Nome não pode ser vazio.'
+    emptyNameFieldMessage: 'Nome não pode ser vazio.',
+    invalidPasswordMessage: 'É campo obrigatório'
 }
 
 export const selectors = {
